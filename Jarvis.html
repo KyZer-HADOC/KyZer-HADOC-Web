@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07101a">
+  <meta name="description" content="Jarvis by KyZer_HADOC — a personal AI desktop assistant with voice interaction, computer control, memory and plugins.">
+  <title>Jarvis | KyZer_HADOC</title>
+  <link rel="icon" type="image/png" href="images/jarvisai.png">
+  <style>
+    :root{--bg:#061018;--line:rgba(111,222,255,.2);--accent:#75efff;--accent2:#4e8fff;--muted:#9eb4c4;--white:#f4fbff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;color:var(--white);font-family:"Segoe UI",Tahoma,sans-serif;background:radial-gradient(ellipse at 15% 8%,rgba(14,126,163,.23),transparent 38%),radial-gradient(ellipse at 88% 26%,rgba(54,111,210,.18),transparent 36%),linear-gradient(145deg,#07131e,#050a10 56%,#07131d);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(133,220,240,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(133,220,240,.045) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,#000,transparent 88%)}
+    a{color:inherit}
+    .page{width:min(980px,calc(100% - 30px));margin:auto;padding:24px 0 52px}
+    .back{display:inline-flex;align-items:center;gap:9px;color:var(--accent);text-decoration:none;font-size:13px;font-weight:700;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(8,25,37,.65);transition:.2s}
+    .back:hover{border-color:rgba(117,239,255,.6);transform:translateX(-3px)}
+    .hero{text-align:center;padding:45px 10px 30px;animation:rise .7s ease both}
+    .brand-mark{width:94px;height:94px;margin:0 auto 19px;border-radius:25px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,rgba(117,239,255,.16),rgba(78,143,255,.16));border:1px solid rgba(117,239,255,.28);box-shadow:0 12px 35px rgba(36,176,215,.17)}
+    .brand-mark img{width:100%;height:100%;object-fit:cover}
+    .brand-mark .fallback{display:none;font-size:34px;font-weight:900;letter-spacing:-.08em;color:#91efff}
+    .brand-mark img[hidden]+.fallback{display:block}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:10px;letter-spacing:.2em;font-weight:800;border:1px solid rgba(117,239,255,.22);background:rgba(13,50,66,.5);padding:8px 13px;border-radius:999px}
+    .pulse{width:6px;height:6px;border-radius:50%;background:#70f3ff;box-shadow:0 0 12px #70f3ff}
+    h1{margin:17px 0 8px;font-size:clamp(38px,6vw,60px);letter-spacing:-.05em;line-height:1.05;background:linear-gradient(110deg,#fff 16%,#8bf4ff 56%,#70a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .subtitle{margin:0 auto;max-width:650px;color:#a9bdca;font-size:15px;line-height:1.75}
+    .hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:20px}
+    .meta{color:#bed0db;font-size:11px;padding:7px 11px;border-radius:7px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.075)}
+    .panel{position:relative;overflow:hidden;padding:30px;background:linear-gradient(150deg,rgba(15,34,48,.96),rgba(7,17,26,.96));border:1px solid var(--line);border-radius:22px;box-shadow:0 22px 64px rgba(0,0,0,.34);animation:rise .75s ease both}
+    .panel:after{content:"";position:absolute;width:260px;height:260px;right:-135px;top:-150px;border-radius:50%;background:rgba(53,190,218,.09);filter:blur(3px);pointer-events:none}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;position:relative;z-index:1}
+    .version{display:inline-block;color:#b7e7ff;font-size:10px;font-weight:900;letter-spacing:.12em;border:1px solid rgba(117,205,255,.27);border-radius:7px;padding:7px 10px;background:rgba(77,151,255,.06)}
+    .download-stats{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:9px;background:rgba(117,239,255,.055);border:1px solid rgba(117,239,255,.14);color:#b9d3de;font-size:11px}
+    .download-stats strong{color:var(--accent);font-size:17px;font-variant-numeric:tabular-nums}
+    .live-dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#69e6a6;box-shadow:0 0 9px rgba(105,230,166,.65)}
+    h2{margin:24px 0 8px;font-size:22px}
+    .description{margin:0;color:#a9bdca;font-size:13px;line-height:1.7}
+    .features{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .features li{display:flex;gap:10px;align-items:flex-start;color:#d1e0e8;font-size:12px;line-height:1.55;padding:12px;border:1px solid rgba(255,255,255,.065);border-radius:11px;background:rgba(255,255,255,.025)}
+    .tick{color:var(--accent);font-weight:900}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px;position:relative;z-index:1}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:1 1 190px;min-height:48px;padding:13px 17px;border-radius:11px;color:#03131c;font-size:12px;font-weight:900;text-align:center;text-decoration:none;background:linear-gradient(115deg,#a6f7ff,#51bedf 55%,#5895ff);box-shadow:0 8px 25px rgba(48,183,217,.16);transition:transform .2s,filter .2s}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .btn.secondary{color:#d5eaf4;background:rgba(255,255,255,.045);border:1px solid rgba(117,239,255,.2);box-shadow:none;font-weight:700}
+    .note{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:15px 17px;border:1px solid rgba(117,239,255,.13);background:rgba(8,28,40,.58);border-radius:12px;color:#abc0cc;font-size:11px;line-height:1.65}
+    .note strong{color:#e2f9ff}
+    footer{text-align:center;color:#738b9b;font-size:10px;padding-top:25px}
+    footer a{color:#8cefff;text-decoration:none}
+    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:650px){.page{width:min(100% - 22px,620px);padding-top:17px}.hero{padding:34px 4px 22px}.panel{padding:21px}.features{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="index_02.html">← <span>Back to Downloads</span></a>
+    <header class="hero">
+      <div class="brand-mark">
+        <img src="images/jarvisai.png" alt="Jarvis AI icon" onerror="this.hidden=true">
+        <span class="fallback">J</span>
+      </div>
+      <div class="eyebrow"><span class="pulse"></span> KYZER_HADOC SOFTWARE</div>
+      <h1>Jarvis</h1>
+      <p class="subtitle">A personal AI desktop assistant that brings voice conversations, computer control, persistent memory and useful tools into one Windows application.</p>
+      <div class="hero-meta">
+        <span class="meta">Windows 10 / 11 · x64</span>
+        <span class="meta">AI Voice Assistant</span>
+        <span class="meta">Computer Control</span>
+        <span class="meta">Plugin System</span>
+      </div>
+    </header>
+
+    <section class="panel" aria-label="Jarvis downloads">
+      <div class="topline">
+        <span class="version">LATEST RELEASE · v1.0.0</span>
+        <div class="download-stats" aria-live="polite" aria-label="Total GitHub release downloads">
+          <span class="live-dot" aria-hidden="true"></span>
+          <strong id="download-count">1</strong>
+          <span>GitHub downloads</span>
+        </div>
+      </div>
+      <h2>Your desktop, with an AI assistant.</h2>
+      <p class="description">Jarvis is designed for natural voice interaction and supported desktop tasks. Talk or type, ask for help, control supported computer functions and extend the assistant with plugins.</p>
+      <ul class="features">
+        <li><span class="tick">✓</span><span>Gemini Live voice conversations and keyboard interaction</span></li>
+        <li><span class="tick">✓</span><span>Supported computer actions, app launching and file operations</span></li>
+        <li><span class="tick">✓</span><span>Persistent local memory with controls to review and remove saved facts</span></li>
+        <li><span class="tick">✓</span><span>Plugin system for extending assistant tools</span></li>
+        <li><span class="tick">✓</span><span>Animated visual HUD and audio-reactive interface</span></li>
+        <li><span class="tick">✓</span><span>Model fallback and request timeouts for supported Gemini calls</span></li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="https://github.com/KyZer-HADOC/Jarvis/releases/tag/v1.0.0" target="_blank" rel="noopener"><span>↓</span> Download Jarvis v1.0.0</a>
+        <a class="btn secondary" href="https://github.com/KyZer-HADOC/Jarvis" target="_blank" rel="noopener">GitHub Repository ↗</a>
+      </div>
+    </section>
+
+    <aside class="note">
+      <span aria-hidden="true">ⓘ</span>
+      <div><strong>First launch:</strong> Jarvis requires a Gemini API key for its core assistant features and an internet connection for cloud AI services. Keep API keys private. Some functions depend on provider access, permissions and optional components. Download totals are refreshed live from GitHub Releases.</div>
+    </aside>
+    <footer>
+      <div>Created by <a href="https://kyzerhadoc.netlify.app/">KyZer_HADOC</a></div>
+      <div style="margin-top:7px">JARVIS · PERSONAL AI ASSISTANT</div>
+    </footer>
+  </main>
+  <script>
+    async function updateDownloadCount() {
+      const node = document.getElementById("download-count");
+      try {
+        const response = await fetch("https://api.github.com/repos/KyZer-HADOC/Jarvis/releases?per_page=100", {
+          headers: { "Accept": "application/vnd.github+json" },
+          cache: "no-store"
+        });
+        if (!response.ok) throw new Error("GitHub API returned " + response.status);
+        const releases = await response.json();
+        const total = releases.reduce((sum, release) =>
+          sum + (release.assets || []).reduce((assetSum, asset) => assetSum + Number(asset.download_count || 0), 0), 0);
+        node.textContent = total.toLocaleString();
+      } catch (error) {
+        console.warn("Could not refresh Jarvis download count:", error);
+      }
+    }
+    updateDownloadCount();
+  </script>
+</body>
+</html>
